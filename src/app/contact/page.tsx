@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import type { Metadata } from 'next';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { Eyebrow, BtnPrimary, SectionLabel } from '@/components/ui/primitives';
 

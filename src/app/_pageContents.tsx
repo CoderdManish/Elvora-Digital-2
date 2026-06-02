@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { Eyebrow, SectionLabel, BtnPrimary, BtnGhost, Tag } from '@/components/ui/primitives';
-import { PROJECTS, BLOG_POSTS, FAQ_ITEMS, PROCESS_STEPS, TEAM, CLIENT_LOGOS } from '@/lib/data';
+import { Eyebrow, BtnGhost, Tag } from '@/components/ui/primitives';
+import { PROJECTS, BLOG_POSTS, PROCESS_STEPS, CLIENT_LOGOS } from '@/lib/data';
 import { CTABanner } from '@/components/sections/HomeSections';
 
 // ─── Portfolio ────────────────────────────────────────────────────────────────

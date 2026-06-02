@@ -5,16 +5,19 @@ import { ArrowLeft, Clock, Calendar } from 'lucide-react';
 import { BLOG_POSTS } from '@/lib/data';
 import { BtnPrimary, Tag } from '@/components/ui/primitives';
 
+type BlogPostPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
 export async function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+}: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return { title: 'Post Not Found' };
   return {
     title: post.title,
@@ -23,11 +26,12 @@ export async function generateMetadata({
   };
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const related = BLOG_POSTS.filter((p) => p.slug !== params.slug).slice(0, 3);
+  const related = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
 
   // Sample article content
   const paragraphs = [

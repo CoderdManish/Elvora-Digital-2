@@ -2,17 +2,22 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Check } from 'lucide-react';
-import { SERVICES, PRICING_PLANS, FAQ_ITEMS } from '@/lib/data';
-import { BtnPrimary, BtnGhost, SectionLabel, Eyebrow, Tag } from '@/components/ui/primitives';
+import { SERVICES, PRICING_PLANS } from '@/lib/data';
+import { BtnPrimary, BtnGhost, SectionLabel, Eyebrow } from '@/components/ui/primitives';
 import { FAQSection } from '@/components/sections/HomeSections';
 import { CTABanner } from '@/components/sections/HomeSections';
+
+type ServiceDetailPageProps = {
+  params: Promise<{ slug: string }>;
+};
 
 export async function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const svc = SERVICES.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }: ServiceDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const svc = SERVICES.find((s) => s.slug === slug);
   if (!svc) return { title: 'Service Not Found' };
   return {
     title: svc.title,
@@ -20,8 +25,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function ServiceDetailPage({ params }: { params: { slug: string } }) {
-  const svc = SERVICES.find((s) => s.slug === params.slug);
+export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
+  const { slug } = await params;
+  const svc = SERVICES.find((s) => s.slug === slug);
   if (!svc) notFound();
 
   const related = SERVICES.filter((s) => s.category === svc.category && s.slug !== svc.slug).slice(0, 3);

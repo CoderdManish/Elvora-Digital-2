@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { BtnPrimary, BtnGhost } from '@/components/ui/primitives';
 
 export default function NotFound() {
